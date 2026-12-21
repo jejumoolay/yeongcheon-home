@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>영천 고향집</title>
+  <meta name="description" content="경북 영천 시골 고향집의 사계절과 가족의 추억을 수묵담채화 감성으로 담은 사진첩과 동영상방입니다.">
+  <meta name="theme-color" content="#f5eedd">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://010.podo.ne.kr/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="영천 고향집">
+  <meta property="og:title" content="영천 고향집 — 수묵화 가족 갤러리">
+  <meta property="og:description" content="감나무 한 그루 서 있는 마당, 그 집에 남은 사계절과 가족의 웃음을 모았습니다.">
+  <meta property="og:url" content="https://010.podo.ne.kr/">
+  <meta property="og:image" content="https://010.podo.ne.kr/assets/bg-hanji-persimmon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 배경음악: 96kbps 최적화본, 기본 볼륨 10%, 무한 반복 -->
+  <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
+
+  <!-- 상단 고정 메뉴 -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="영천 고향집 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <ellipse cx="20" cy="24.5" rx="13" ry="11.5" fill="#d96c2f"/>
+            <ellipse cx="16" cy="21" rx="4.2" ry="3" fill="#f3a06a" opacity=".55"/>
+            <path d="M20 13.8c-4.5-.6-8.2-2.6-9.6-5.2 3.9-.9 7.1.1 9.6 2.3 2.5-2.2 5.7-3.2 9.6-2.3-1.4 2.6-5.1 4.6-9.6 5.2z" fill="#5c6b4a"/>
+            <path d="M20 9.9V6" stroke="#5b4a36" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title" data-site="title">영천 고향집</span>
+          <span class="brand-sub" data-site="subtitle">수묵화 가족 갤러리</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="#home" data-view="home">홈</a>
+        <a class="nav-link" href="#gallery" data-view="gallery">사진첩</a>
+        <a class="nav-link" href="#videos" data-view="videos">동영상방</a>
+      </nav>
+
+      <div class="music-control" role="group" aria-label="배경음악 컨트롤">
+        <button type="button" class="music-btn" id="musicToggle" aria-pressed="false" aria-label="배경음악 켜기" title="배경음악 켜기/끄기">
+          <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="music-label" id="musicLabel">음악 켜기</span>
+        </button>
+        <label class="volume-wrap" for="volumeSlider">
+          <span class="sr-only">배경음악 볼륨</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z" fill="currentColor"/>
+            <path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input type="range" id="volumeSlider" min="0" max="100" step="1" value="10" aria-label="배경음악 볼륨">
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <p class="load-error container" id="loadError" role="alert" hidden></p>
+
+    <!-- ===================== 홈 ===================== -->
+    <section class="view view-home" id="view-home" data-view="home" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="hero-seal" aria-hidden="true">鄕</span>
+            <p class="eyebrow hero-eyebrow" data-site="eyebrow">경북 영천 · 고향집 이야기</p>
+            <h1 class="hero-title" id="homeTitle" data-site="title">영천 고향집</h1>
+            <p class="hero-lead" data-site="tagline">감나무 한 그루 서 있는 마당,
+그 집에 남은 사계절과 가족의 웃음을 모았습니다.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#gallery">사진첩 둘러보기</a>
+              <a class="btn btn-ghost" href="#videos">동영상방 가기</a>
+            </div>
+          </div>
+        </div>
+        <p class="hero-scroll" aria-hidden="true">천천히 내려오세요</p>
+      </div>
+
+      <section class="section band-changsal intro" aria-labelledby="introTitle">
+        <div class="container">
+          <div class="intro-head">
+            <h2 class="section-title" id="introTitle"><span class="title-mark" aria-hidden="true"></span><span data-site="introTitle">고향집의 사계절</span></h2>
+            <p class="intro-text" data-site="introText">봄에는 감나무에 새순이 오르고, 여름에는 장독대 위로 햇살이 내려앉습니다. 가을이면 홍시가 익어 가고, 겨울이면 눈 소복한 지붕 아래 가족이 모입니다. 그 시간들을 한 장 한 장 모았습니다.</p>
+          </div>
+
+          <div class="info-cards">
+            <article class="info-card">
+              <h3 class="info-title">사진첩</h3>
+              <p class="info-desc">천천히 흐르는 사진들. 사진을 누르면 크게 열리고, 마우스 휠·버튼·두 번 탭으로 확대해 볼 수 있습니다.</p>
+              <a class="info-link" href="#gallery">사진첩 보기 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="info-card">
+              <h3 class="info-title">동영상방</h3>
+              <p class="info-desc">고향집의 움직이는 순간들을 정지된 카드로 모았습니다. 카드를 누르면 그 자리에서 영상이 재생됩니다.</p>
+              <a class="info-link" href="#videos">동영상방 가기 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="info-card info-card-music">
+              <h3 class="info-title">배경음악</h3>
+              <p class="info-desc">잔잔한 「<span data-site="bgmTitle">야들아~</span>」가 기본 10% 볼륨으로 흐릅니다. 오른쪽 위 버튼이나 아래 버튼으로 켜고 끌 수 있어요.</p>
+              <p class="music-state" id="musicState">지금 꺼져 있음 · 볼륨 10%</p>
+              <button type="button" class="info-btn" id="musicCardToggle">배경음악 켜기</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section teaser" id="teaserSection" aria-labelledby="teaserTitle">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="teaserTitle"><span class="title-mark" aria-hidden="true"></span>사진첩 미리보기</h2>
+            <a class="section-link" href="#gallery">전체 사진 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="teaser-grid" id="teaserStrip"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== 사진첩 ===================== -->
+    <section class="view view-gallery" id="view-gallery" data-view="gallery" aria-labelledby="galleryTitle" hidden>
+      <header class="page-head band-changsal">
+        <p class="eyebrow">사진첩</p>
+        <h1 class="page-title" id="galleryTitle">고향집 사진첩</h1>
+        <p class="page-desc">사진들이 천천히 흐릅니다. 마음을 멈춘 사진을 누르면 크게 볼 수 있어요.</p>
+      </header>
+
+      <div class="gallery-toolbar container">
+        <div class="mode-toggle" role="group" aria-label="사진첩 보기 방식">
+          <button type="button" class="mode-btn is-active" data-mode="flow" aria-pressed="true">흐르는 갤러리</button>
+          <button type="button" class="mode-btn" data-mode="grid" aria-pressed="false">격자로 보기</button>
+        </div>
+        <p class="gallery-hint">마우스를 올리거나 손을 대면 잠시 멈춥니다 · 사진을 누르면 크게 보기</p>
+      </div>
+
+      <div class="marquee-stage" id="marqueeStage" aria-label="흐르는 사진 갤러리">
+        <div class="marquee-row" data-dir="left">
+          <div class="marquee-track"></div>
+        </div>
+        <div class="marquee-row" data-dir="right">
+          <div class="marquee-track"></div>
+        </div>
+      </div>
+
+      <div class="gallery-body container">
+        <div class="gallery-grid" id="galleryGrid" hidden></div>
+        <p class="empty-note" id="galleryEmpty" hidden></p>
+      </div>
+
+      <div class="band-more container">
+        <p class="band-more-note" id="galleryBandNote">최신순 최대 15장까지 보여 드리고, 더 많은 사진은 밴드에서 볼 수 있어요.</p>
+        <a class="band-more-btn" id="galleryBandLink" href="https://www.band.us/band/59761282/album" target="_blank" rel="noopener noreferrer" aria-label="영천 고향집 밴드 사진첩에서 더 보기 (새 창)">
+          밴드에서 더 보기 <span class="band-more-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== 동영상방 ===================== -->
+    <section class="view view-videos" id="view-videos" data-view="videos" aria-labelledby="videosTitle" hidden>
+      <header class="page-head band-changsal">
+        <p class="eyebrow">동영상방</p>
+        <h1 class="page-title" id="videosTitle">고향집 동영상방</h1>
+        <p class="page-desc">고향집의 움직이는 순간들을 정지된 카드로 모았습니다. 카드를 누르면 영상이 재생됩니다.</p>
+      </header>
+
+      <div class="videos-body container">
+        <div class="video-grid" id="videoGrid"></div>
+        <p class="empty-note" id="videoEmpty" hidden></p>
+      </div>
+
+      <div class="band-more container">
+        <p class="band-more-note" id="videosBandNote">최신순 최대 15편까지 보여 드리고, 더 많은 영상은 밴드에서 볼 수 있어요.</p>
+        <a class="band-more-btn" id="videosBandLink" href="https://www.band.us/band/59761282/post" target="_blank" rel="noopener noreferrer" aria-label="영천 고향집 밴드에서 더 보기 (새 창)">
+          밴드에서 더 보기 <span class="band-more-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title" data-site="title">영천 고향집</p>
+      <p class="footer-note"><span data-site="footerNote">가족이 함께 모은 고향집의 사계절과 추억</span> · © <span id="footerYear">2026</span></p>
+    </div>
+  </footer>
+
+  <!-- ===================== 사진 크게 보기 (라이트박스) ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-frame">
+      <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="닫기 (ESC)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="이전 사진 (왼쪽 화살표)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="다음 사진 (오른쪽 화살표)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="lb-stage" id="lbStage">
+        <div class="lb-zoom" id="lbZoom">
+          <img id="lbImage" alt="" draggable="false">
+        </div>
+      </div>
+
+      <div class="lb-bottom">
+        <div class="lb-meta">
+          <p class="lb-title" id="lbTitle"></p>
+          <p class="lb-caption" id="lbCaption"></p>
+        </div>
+        <div class="lb-controls" role="group" aria-label="사진 확대 축소">
+          <button type="button" id="lbZoomOut" aria-label="축소" title="축소 (-)">−</button>
+          <span id="lbZoomLabel">100%</span>
+          <button type="button" id="lbZoomIn" aria-label="확대" title="확대 (+)">+</button>
+          <button type="button" id="lbZoomReset" aria-label="원래 크기로" title="원래 크기로 (0)">맞춤</button>
+        </div>
+        <p class="lb-counter" id="lbCounter"></p>
+      </div>
+      <p class="lb-tip">휠 · + 버튼 · 두 번 탭으로 확대, 끌어서 이동 · ← → 사진 이동 · ESC 닫기</p>
+    </div>
+  </div>
+
+  <!-- ===================== 영상 재생 모달 ===================== -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="영상 재생" hidden>
+    <div class="video-backdrop" data-close></div>
+    <div class="video-dialog">
+      <button type="button" class="vm-close" id="vmClose" aria-label="닫기 (ESC)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="vm-player" id="vmPlayer"></div>
+      <div class="vm-meta">
+        <h2 id="vmTitle"></h2>
+        <p id="vmCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript-note">사진첩과 동영상방을 보려면 브라우저에서 자바스크립트를 허용해 주세요.</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
