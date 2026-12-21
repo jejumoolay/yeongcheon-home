@@ -1,6 +1,7 @@
 /* ==========================================================================
    영천 고향집 — 수묵담채화 가족 갤러리
    정적 사이트용 스타일 (빌드 도구 없음)
+   첫 화면 = 바로 흐르는 사진첩 갤러리
    ========================================================================== */
 
 :root {
@@ -22,7 +23,7 @@
   --font-body: 'Noto Serif KR', 'Gowun Batang', 'Nanum Myeongjo', 'Batang', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
   --pad-x: clamp(16px, 4vw, 48px);
   --maxw: 1240px;
-  --header-h: 68px;
+  --header-h: 66px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -137,6 +138,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: var(--header-h);
   background: rgba(247, 241, 228, 0.88);
   -webkit-backdrop-filter: blur(12px) saturate(1.1);
   backdrop-filter: blur(12px) saturate(1.1);
@@ -179,25 +181,12 @@ button {
   height: 100%;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.22;
-  min-width: 0;
-}
-
 .brand-title {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.1rem, 2vw, 1.32rem);
+  line-height: 1.22;
   letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.brand-sub {
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  color: var(--ink-mute);
   white-space: nowrap;
 }
 
@@ -293,6 +282,12 @@ button {
 .music-btn:disabled {
   opacity: 0.55;
   cursor: default;
+}
+
+.music-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .music-eq {
@@ -409,8 +404,36 @@ button {
 }
 
 /* ==========================================================================
-   공통 뷰 / 타이포그래피
+   공통 뷰 (사진첩 · 동영상방) — 한지·감나무 수묵화 + 창살 그림자 배경
    ========================================================================== */
+
+.view {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  background-color: var(--paper);
+  background-image: url("assets/bg-hanji-persimmon.png");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/bg-changsal.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
 
 .view.view-enter {
   animation: view-in 0.55s var(--ease) both;
@@ -421,385 +444,8 @@ button {
   to { opacity: 1; transform: none; }
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: clamp(0.72rem, 1vw, 0.84rem);
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  color: var(--persimmon-deep);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(171, 72, 27, 0.75), rgba(171, 72, 27, 0.1));
-}
-
-.section {
-  padding: clamp(54px, 8vw, 104px) var(--pad-x);
-}
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  margin-bottom: clamp(20px, 3vw, 36px);
-}
-
-.section-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.65rem, 3.6vw, 2.45rem);
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-}
-
-.title-mark {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 12px;
-  border-radius: 50%;
-  background: var(--persimmon);
-  vertical-align: 0.18em;
-  box-shadow: 0 0 0 4px rgba(215, 107, 46, 0.16);
-}
-
-.section-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0.3em 0.1em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: var(--persimmon-deep);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(171, 72, 27, 0.38);
-  white-space: nowrap;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.section-link:hover {
-  border-color: var(--persimmon-deep);
-}
-
-.band-changsal {
-  position: relative;
-  background-image:
-    linear-gradient(rgba(249, 244, 234, 0.78), rgba(249, 244, 234, 0.84)),
-    url("assets/bg-changsal.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
 /* ==========================================================================
-   홈 — 히어로
-   ========================================================================== */
-
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  min-height: clamp(520px, calc(100vh - var(--header-h)), 900px);
-  min-height: clamp(520px, calc(100svh - var(--header-h)), 900px);
-  padding: clamp(36px, 6vw, 84px) var(--pad-x) clamp(56px, 8vw, 96px);
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url("assets/bg-hanji-persimmon.png");
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: cover;
-  transform: scale(1.01);
-}
-
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(246, 240, 228, 0.95) 0%, rgba(246, 240, 228, 0.88) 34%, rgba(246, 240, 228, 0.45) 58%, rgba(246, 240, 228, 0) 84%),
-    linear-gradient(180deg, rgba(255, 250, 240, 0.25), rgba(228, 210, 178, 0.22));
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: var(--maxw);
-  margin: 0 auto;
-}
-
-.hero-content {
-  position: relative;
-  max-width: 640px;
-  padding-right: 72px;
-}
-
-.hero-seal {
-  position: absolute;
-  top: 6px;
-  right: 4px;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 2px solid rgba(171, 72, 27, 0.7);
-  border-radius: 8px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  color: rgba(171, 72, 27, 0.82);
-  background: rgba(252, 246, 233, 0.5);
-  transform: rotate(-4deg);
-  box-shadow: inset 0 0 0 2px rgba(171, 72, 27, 0.12);
-}
-
-.hero-eyebrow {
-  margin-bottom: 0.4em;
-}
-
-.hero-title {
-  margin: 0.12em 0 0.2em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
-  line-height: 1.14;
-  letter-spacing: 0.07em;
-  color: var(--ink);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.hero-lead {
-  margin: 0 0 1.7em;
-  font-size: clamp(1.02rem, 1.55vw, 1.22rem);
-  line-height: 1.95;
-  color: var(--ink-soft);
-  white-space: pre-line;
-  word-break: keep-all;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.68em 1.65em;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(0.96rem, 1.3vw, 1.06rem);
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--persimmon), var(--persimmon-deep));
-  color: #fff9ef;
-  box-shadow: 0 8px 20px rgba(155, 68, 22, 0.28);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(155, 68, 22, 0.34);
-}
-
-.btn-ghost {
-  border-color: var(--line-strong);
-  background: rgba(255, 252, 245, 0.62);
-  color: var(--ink-soft);
-}
-
-.btn-ghost:hover {
-  transform: translateY(-2px);
-  border-color: rgba(171, 72, 27, 0.55);
-  color: var(--persimmon-deep);
-}
-
-.hero-scroll {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(14px, 2.4vw, 26px);
-  z-index: 1;
-  margin: 0;
-  transform: translateX(-50%);
-  font-size: 0.76rem;
-  letter-spacing: 0.28em;
-  color: var(--ink-mute);
-  white-space: nowrap;
-  animation: float-hint 2.6s ease-in-out infinite;
-}
-
-.hero-scroll::after {
-  content: "";
-  display: block;
-  width: 1px;
-  height: 22px;
-  margin: 6px auto 0;
-  background: linear-gradient(180deg, rgba(119, 105, 90, 0.7), rgba(119, 105, 90, 0));
-}
-
-@keyframes float-hint {
-  0%, 100% { transform: translate(-50%, 0); opacity: 0.8; }
-  50% { transform: translate(-50%, 5px); opacity: 1; }
-}
-
-/* ==========================================================================
-   홈 — 소개 / 카드 / 미리보기
-   ========================================================================== */
-
-.intro-head {
-  max-width: 780px;
-  margin: 0 auto clamp(28px, 4.4vw, 52px);
-  text-align: center;
-}
-
-.intro-head .section-title {
-  margin-bottom: 0.55em;
-}
-
-.intro-text {
-  margin: 0;
-  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
-  line-height: 1.95;
-  color: var(--ink-soft);
-  word-break: keep-all;
-}
-
-.info-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: clamp(14px, 2.2vw, 24px);
-}
-
-.info-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: clamp(20px, 2.6vw, 30px);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(255, 252, 245, 0.68);
-  box-shadow: 0 10px 26px rgba(80, 60, 30, 0.08);
-  overflow: hidden;
-}
-
-.info-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--persimmon), rgba(215, 107, 46, 0) 72%);
-  opacity: 0.6;
-}
-
-.info-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.18rem, 1.8vw, 1.38rem);
-  letter-spacing: 0.04em;
-}
-
-.info-desc {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.82;
-  color: var(--ink-soft);
-  word-break: keep-all;
-}
-
-.info-link {
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 10px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.94rem;
-  color: var(--persimmon-deep);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(171, 72, 27, 0.36);
-}
-
-.info-link:hover {
-  border-color: var(--persimmon-deep);
-}
-
-.music-state {
-  margin: 2px 0 0;
-  font-size: 0.82rem;
-  color: var(--ink-mute);
-}
-
-.info-btn {
-  align-self: flex-start;
-  margin-top: 6px;
-  min-height: 42px;
-  padding: 0.5em 1.25em;
-  border: 1px solid rgba(171, 72, 27, 0.42);
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.7);
-  color: var(--persimmon-deep);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.info-btn:hover:not(:disabled) {
-  background: var(--persimmon-deep);
-  color: #fdf6e9;
-}
-
-.info-btn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.teaser {
-  padding-top: clamp(48px, 7vw, 88px);
-}
-
-.teaser-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1.6vw, 18px);
-}
-
-/* ==========================================================================
-   사진 카드 (미리보기 · 흐르는 갤러리 · 격자 공통)
+   사진 카드 (흐르는 갤러리 · 격자 공통)
    ========================================================================== */
 
 .photo-card {
@@ -862,46 +508,20 @@ button {
 
 .photo-card:hover .photo-caption,
 .photo-card:focus-visible .photo-caption,
-.gallery-grid .photo-card .photo-caption,
-.teaser-grid .photo-card .photo-caption {
+.gallery-grid .photo-card .photo-caption {
   opacity: 1;
 }
 
 /* ==========================================================================
-   사진첩 뷰
+   사진첩 뷰 (첫 화면)
    ========================================================================== */
-
-.page-head {
-  padding: clamp(40px, 6vw, 78px) var(--pad-x) clamp(26px, 4vw, 46px);
-  text-align: center;
-}
-
-.page-title {
-  margin: 0.15em 0 0.28em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 5vw, 3.15rem);
-  line-height: 1.3;
-  letter-spacing: 0.04em;
-}
-
-.page-desc {
-  max-width: 640px;
-  margin: 0 auto;
-  font-size: clamp(0.96rem, 1.4vw, 1.06rem);
-  line-height: 1.9;
-  color: var(--ink-soft);
-  word-break: keep-all;
-}
 
 .gallery-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  padding-top: clamp(16px, 2.4vw, 26px);
-  padding-bottom: 4px;
+  justify-content: center;
+  padding-top: clamp(10px, 1.8vw, 20px);
+  padding-bottom: 2px;
 }
 
 .mode-toggle {
@@ -911,6 +531,7 @@ button {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(255, 252, 245, 0.74);
+  box-shadow: 0 6px 16px rgba(80, 60, 30, 0.08);
 }
 
 .mode-btn {
@@ -940,26 +561,23 @@ button {
   box-shadow: 0 4px 10px rgba(150, 65, 20, 0.26);
 }
 
-.gallery-hint {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.6;
-  color: var(--ink-mute);
-}
-
 /* 흐르는 갤러리 (마퀴) */
 
 .marquee-stage {
   --gap: clamp(12px, 1.8vw, 22px);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
-  padding: clamp(14px, 2.2vw, 26px) 0 clamp(20px, 3vw, 34px);
+  padding: clamp(10px, 1.8vw, 22px) 0;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
 }
 
 .marquee-row {
   overflow: hidden;
-  padding: clamp(5px, 0.9vw, 10px) 0;
+  padding: clamp(5px, 0.8vw, 10px) 0;
 }
 
 .marquee-track {
@@ -981,7 +599,7 @@ button {
 }
 
 .marquee-group .photo-card {
-  width: clamp(210px, 23vw, 330px);
+  width: clamp(210px, min(29vw, 42vh), 440px);
 }
 
 @keyframes marquee-left {
@@ -1010,7 +628,8 @@ button {
 /* 격자 보기 */
 
 .gallery-body {
-  padding-bottom: clamp(20px, 3vw, 32px);
+  flex: 1 0 auto;
+  padding-bottom: clamp(16px, 2.4vw, 26px);
 }
 
 .gallery-grid {
@@ -1038,16 +657,10 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding-bottom: clamp(56px, 8vw, 96px);
+  margin-top: auto;
+  padding-top: clamp(6px, 1vw, 12px);
+  padding-bottom: clamp(16px, 2.4vw, 28px);
   text-align: center;
-}
-
-.band-more-note {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.7;
-  color: var(--ink-mute);
-  word-break: keep-all;
 }
 
 .band-more-btn {
@@ -1096,8 +709,9 @@ button {
    ========================================================================== */
 
 .videos-body {
-  padding-top: clamp(20px, 4vw, 44px);
-  padding-bottom: clamp(20px, 3vw, 32px);
+  flex: 1 0 auto;
+  padding-top: clamp(24px, 4vw, 48px);
+  padding-bottom: clamp(16px, 2.4vw, 26px);
 }
 
 .video-grid {
@@ -1208,14 +822,6 @@ button {
   padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2vw, 22px) clamp(16px, 2vw, 22px);
 }
 
-.video-type {
-  display: block;
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  color: var(--persimmon-deep);
-  font-weight: 600;
-}
-
 .video-title {
   display: block;
   font-family: var(--font-display);
@@ -1224,13 +830,6 @@ button {
   line-height: 1.48;
   letter-spacing: 0.01em;
   color: var(--ink);
-}
-
-.video-caption {
-  display: block;
-  font-size: 0.92rem;
-  line-height: 1.72;
-  color: var(--ink-soft);
   word-break: keep-all;
 }
 
@@ -1592,7 +1191,7 @@ button {
 
 .site-footer {
   margin-top: auto;
-  padding: clamp(24px, 3.6vw, 40px) var(--pad-x);
+  padding: clamp(16px, 2.4vw, 26px) var(--pad-x);
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(239, 228, 204, 0.5), rgba(230, 214, 184, 0.72));
 }
@@ -1655,20 +1254,14 @@ button {
 }
 
 @media (max-width: 900px) {
-  .hero-bg {
-    background-position: 76% center;
-  }
-
-  .hero-bg::after {
-    background:
-      linear-gradient(90deg, rgba(246, 240, 228, 0.96) 0%, rgba(246, 240, 228, 0.9) 42%, rgba(246, 240, 228, 0.52) 72%, rgba(246, 240, 228, 0.16) 100%),
-      linear-gradient(180deg, rgba(255, 250, 240, 0.25), rgba(228, 210, 178, 0.22));
+  .marquee-group .photo-card {
+    width: clamp(200px, 46vw, 360px);
   }
 }
 
 @media (max-width: 780px) {
   :root {
-    --header-h: 98px;
+    --header-h: 108px;
   }
 
   .header-inner {
@@ -1691,45 +1284,9 @@ button {
     width: 32px;
     height: 32px;
   }
-
-  .hero {
-    padding-top: clamp(28px, 5vw, 52px);
-    align-items: flex-start;
-  }
-
-  .hero-content {
-    padding-right: 0;
-  }
-
-  .hero-content::before {
-    content: "";
-    position: absolute;
-    inset: -18px -16px -22px -18px;
-    z-index: -1;
-    border-radius: 10px;
-    background: linear-gradient(180deg, rgba(246, 240, 228, 0.82), rgba(246, 240, 228, 0.58));
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-  }
-
-  .hero-bg {
-    background-position: 80% 78%;
-  }
-
-  .teaser-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 560px) {
-  .brand-sub {
-    display: none;
-  }
-
-  .music-label {
-    display: none;
-  }
-
   .music-control {
     gap: 2px;
     padding-right: 8px;
@@ -1743,24 +1300,8 @@ button {
     padding: 0.4em 0.85em;
   }
 
-  .hero-seal {
-    width: 40px;
-    height: 40px;
-    font-size: 1.15rem;
-    top: -4px;
-    right: 0;
-  }
-
-  .hero-content {
-    padding-right: 50px;
-  }
-
-  .hero-title {
-    letter-spacing: 0.05em;
-  }
-
   .marquee-group .photo-card {
-    width: clamp(178px, 56vw, 250px);
+    width: clamp(180px, 68vw, 320px);
   }
 
   .lb-bottom {
@@ -1824,10 +1365,6 @@ button {
     width: 48px;
   }
 
-  .hero-actions .btn {
-    flex: 1 1 auto;
-  }
-
   .mode-btn {
     padding: 0.42em 0.85em;
     font-size: 0.87rem;
@@ -1852,6 +1389,28 @@ button {
   .lb-caption {
     font-size: 0.8rem;
   }
+
+  .gallery-toolbar {
+    padding-top: 4px;
+  }
+
+  .marquee-stage {
+    padding: 4px 0;
+  }
+
+  .marquee-group .photo-card {
+    width: clamp(120px, 30vh, 200px);
+  }
+
+  .band-more {
+    padding-top: 2px;
+    padding-bottom: 8px;
+  }
+
+  .band-more-btn {
+    min-height: 40px;
+    padding: 0.5em 1.4em;
+  }
 }
 
 /* ==========================================================================
@@ -1873,9 +1432,5 @@ button {
 
   .marquee-track {
     animation: none !important;
-  }
-
-  .hero-scroll {
-    display: none;
   }
 }

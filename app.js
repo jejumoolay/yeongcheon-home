@@ -33,7 +33,7 @@
     },
     gallery: [],
     videos: [],
-    view: 'home',
+    view: 'gallery',
     mode: 'flow',
     mediaLoaded: false,
     marqueeBuilt: false,
@@ -136,14 +136,6 @@
       node.setAttribute('target', '_blank');
       node.setAttribute('rel', 'noopener noreferrer');
     });
-    var galleryNote = $('#galleryBandNote');
-    if (galleryNote) {
-      galleryNote.textContent = '최신순 최대 ' + cfg.maxDisplayCount + '장까지 보여 드리고, 더 많은 사진은 밴드에서 볼 수 있어요.';
-    }
-    var videosNote = $('#videosBandNote');
-    if (videosNote) {
-      videosNote.textContent = '최신순 최대 ' + cfg.maxDisplayCount + '편까지 보여 드리고, 더 많은 영상은 밴드에서 볼 수 있어요.';
-    }
   }
 
   function loadMedia() {
@@ -185,11 +177,6 @@
     showEmpty('#videoEmpty', '동영상방을 불러오지 못했습니다.');
     var stage = $('#marqueeStage');
     if (stage) stage.hidden = true;
-    var strip = $('#teaserStrip');
-    if (strip && !strip.children.length) {
-      var sec = $('#teaserSection');
-      if (sec) sec.hidden = true;
-    }
   }
 
   function showEmpty(selector, message) {
@@ -217,7 +204,6 @@
   }
 
   function renderAll() {
-    renderTeaser();
     renderGallery();
     renderVideos();
     if (state.view === 'gallery' && state.mode === 'flow') {
@@ -245,22 +231,6 @@
     btn.appendChild(img);
     if (item.title) btn.appendChild(el('span', 'photo-caption', item.title));
     return btn;
-  }
-
-  function renderTeaser() {
-    var strip = $('#teaserStrip');
-    if (!strip) return;
-    strip.innerHTML = '';
-    var items = state.gallery.slice(0, 4);
-    var section = $('#teaserSection');
-    if (!items.length) {
-      if (section) section.hidden = true;
-      return;
-    }
-    if (section) section.hidden = false;
-    items.forEach(function (item, i) {
-      strip.appendChild(createPhotoCard(item, i, {}));
-    });
   }
 
   function renderGallery() {
@@ -385,11 +355,11 @@
       if (video.duration) thumb.appendChild(el('span', 'video-duration', video.duration));
       card.appendChild(thumb);
 
-      var info = el('span', 'video-info');
-      info.appendChild(el('span', 'video-type', video.type === 'youtube' ? 'YouTube 영상' : '영상'));
-      info.appendChild(el('span', 'video-title', video.title || '고향집 영상'));
-      if (video.caption) info.appendChild(el('span', 'video-caption', video.caption));
-      card.appendChild(info);
+      if (video.title) {
+        var info = el('span', 'video-info');
+        info.appendChild(el('span', 'video-title', video.title));
+        card.appendChild(info);
+      }
 
       card.addEventListener('click', function () { openVideo(video); });
       grid.appendChild(card);
@@ -397,20 +367,20 @@
   }
 
   /* ========================================================================
-     2) 해시 라우팅 (홈 / 사진첩 / 동영상방)
+     2) 해시 라우팅 (사진첩=첫 화면 / 동영상방)
      ======================================================================== */
 
-  var VIEWS = ['home', 'gallery', 'videos'];
+  var VIEWS = ['gallery', 'videos'];
 
   function routeFromHash(initial) {
     var raw = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
-    var view = VIEWS.indexOf(raw) !== -1 ? raw : 'home';
+    var view = VIEWS.indexOf(raw) !== -1 ? raw : 'gallery';
     showView(view, { scroll: !initial });
   }
 
   function showView(view, opts) {
     opts = opts || {};
-    if (VIEWS.indexOf(view) === -1) view = 'home';
+    if (VIEWS.indexOf(view) === -1) view = 'gallery';
     var changed = state.view !== view;
     state.view = view;
 
@@ -443,9 +413,7 @@
 
   function updateTitle() {
     var base = (state.site && state.site.title) || '영천 고향집';
-    if (state.view === 'gallery') doc.title = '사진첩 · ' + base;
-    else if (state.view === 'videos') doc.title = '동영상방 · ' + base;
-    else doc.title = base;
+    doc.title = state.view === 'videos' ? ('동영상방 · ' + base) : base;
   }
 
   /* ========================================================================
@@ -470,9 +438,6 @@
 
   function updateMusicUI() {
     var btn = $('#musicToggle');
-    var label = $('#musicLabel');
-    var cardBtn = $('#musicCardToggle');
-    var stateText = $('#musicState');
     var pct = Math.round(music.targetVolume * 100);
 
     if (btn) {
@@ -482,17 +447,6 @@
       btn.setAttribute('aria-label', btnLabel);
       btn.title = btnLabel;
       btn.disabled = music.failed;
-    }
-    if (label) {
-      label.textContent = music.failed ? '음악 없음' : (music.playing ? '음악 끄기' : '음악 켜기');
-    }
-    if (cardBtn) {
-      cardBtn.disabled = music.failed;
-      cardBtn.textContent = music.playing ? '배경음악 끄기' : '배경음악 켜기';
-    }
-    if (stateText) {
-      if (music.failed) stateText.textContent = '음악 파일을 불러오지 못했습니다.';
-      else stateText.textContent = (music.playing ? '지금 흐르는 중' : '지금 꺼져 있음') + ' · 볼륨 ' + pct + '%';
     }
     var slider = $('#volumeSlider');
     if (slider) {
@@ -525,7 +479,7 @@
   }
 
   function onFirstGesture(e) {
-    if (e && e.target && e.target.closest && e.target.closest('.music-control, #musicCardToggle')) return;
+    if (e && e.target && e.target.closest && e.target.closest('.music-control')) return;
     if (!music.pendingAutoplay || music.playing || music.failed) {
       disarmGesture();
       return;
@@ -624,8 +578,6 @@
 
     var toggle = $('#musicToggle');
     if (toggle) toggle.addEventListener('click', toggleMusic);
-    var cardBtn = $('#musicCardToggle');
-    if (cardBtn) cardBtn.addEventListener('click', toggleMusic);
 
     var slider = $('#volumeSlider');
     if (slider) {
@@ -1158,6 +1110,14 @@
 
     $$('.mode-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode')); });
+    });
+
+    /* 로고·현재 메뉴를 다시 누르면 첫 화면 맨 위로 */
+    $$('.brand, .nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = link.getAttribute('data-view') || 'gallery';
+        if (state.view === target) window.scrollTo(0, 0);
+      });
     });
 
     doc.addEventListener('keydown', onKeyDown);
