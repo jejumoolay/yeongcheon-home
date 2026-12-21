@@ -67,7 +67,8 @@
         thumb: it.thumb ? String(it.thumb) : String(it.src),
         title: it.title ? String(it.title) : '',
         caption: it.caption ? String(it.caption) : '',
-        date: it.date ? String(it.date) : ''
+        date: it.date ? String(it.date) : '',
+        bandUrl: it.bandUrl ? String(it.bandUrl) : ''
       };
     });
   }
@@ -83,9 +84,21 @@
         title: it.title ? String(it.title) : '',
         caption: it.caption ? String(it.caption) : '',
         duration: it.duration ? String(it.duration) : '',
-        date: it.date ? String(it.date) : ''
+        date: it.date ? String(it.date) : '',
+        bandPostUrl: (it.bandPostUrl || it.bandUrl) ? String(it.bandPostUrl || it.bandUrl) : ''
       };
     });
+  }
+
+  function applySourceLink(anchor, url) {
+    if (!anchor) return;
+    if (url) {
+      anchor.setAttribute('href', url);
+      anchor.hidden = false;
+    } else {
+      anchor.removeAttribute('href');
+      anchor.hidden = true;
+    }
   }
 
   function parseMaxDisplayCount(value) {
@@ -607,6 +620,7 @@
     title: $('#lbTitle'),
     caption: $('#lbCaption'),
     counter: $('#lbCounter'),
+    source: $('#lbSource'),
     zoomLabel: $('#lbZoomLabel'),
     zoomIn: $('#lbZoomIn'),
     zoomOut: $('#lbZoomOut'),
@@ -659,6 +673,7 @@
     lbEls.caption.textContent = item.caption || '';
     lbEls.caption.hidden = !item.caption;
     lbEls.counter.textContent = (index + 1) + ' / ' + n;
+    applySourceLink(lbEls.source, item.bandUrl);
     lbEls.img.alt = photoAlt(item);
     lbEls.stage.classList.add('is-loading');
     lbEls.img.style.opacity = '0';
@@ -1003,6 +1018,7 @@
       capEl.textContent = video.caption || '';
       capEl.hidden = !video.caption;
     }
+    applySourceLink($('#vmSource'), video.bandPostUrl);
     player.innerHTML = '';
     var node = buildVideoElement(video);
     if (node) player.appendChild(node);

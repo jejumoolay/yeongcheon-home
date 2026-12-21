@@ -10,74 +10,277 @@
   },
   "gallery": [
     {
-      "id": "sample-01",
-      "src": "assets/sample-01.png",
-      "thumb": "assets/sample-01.png",
-      "title": "봄, 고향집",
-      "caption": "감나무에 연둣빛 새순이 오르는 봄날 아침",
-      "date": "2026-04-12"
+      "id": "photo-01",
+      "src": "assets/photos/photo-01.jpg",
+      "thumb": "assets/photos/thumb-01.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
     },
     {
-      "id": "sample-02",
-      "src": "assets/sample-02.png",
-      "thumb": "assets/sample-02.png",
-      "title": "여름, 마당과 장독대",
-      "caption": "감나무 그늘이 시원하게 내려앉은 여름 마당",
-      "date": "2026-07-18"
+      "id": "photo-02",
+      "src": "assets/photos/photo-02.jpg",
+      "thumb": "assets/photos/thumb-02.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
     },
     {
-      "id": "sample-03",
-      "src": "assets/sample-03.png",
-      "thumb": "assets/sample-03.png",
-      "title": "가을, 홍시 익는 집",
-      "caption": "감나무 가득 홍시가 익어 가는 가을 풍경",
-      "date": "2026-10-25"
+      "id": "photo-03",
+      "src": "assets/photos/photo-03.jpg",
+      "thumb": "assets/photos/thumb-03.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
     },
     {
-      "id": "sample-04",
-      "src": "assets/sample-04.png",
-      "thumb": "assets/sample-04.png",
-      "title": "겨울, 눈 내린 고향집",
-      "caption": "눈 소복한 지붕 위, 가지 끝에 남은 홍시 몇 알",
-      "date": "2025-12-20"
+      "id": "photo-04",
+      "src": "assets/photos/photo-04.jpg",
+      "thumb": "assets/photos/thumb-04.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
     },
     {
-      "id": "sample-05",
-      "src": "assets/sample-05.png",
-      "thumb": "assets/sample-05.png",
-      "title": "보현산 자락 마을",
-      "caption": "아침 안개 너머로 보이는 고향 마을",
-      "date": "2026-11-03"
+      "id": "photo-05",
+      "src": "assets/photos/photo-05.jpg",
+      "thumb": "assets/photos/thumb-05.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
     },
     {
-      "id": "sample-06",
-      "src": "assets/sample-06.png",
-      "thumb": "assets/sample-06.png",
-      "title": "문살 너머 마당",
-      "caption": "한옥 창살 사이로 보이는 고향집 마당과 감나무",
-      "date": "2026-09-06"
+      "id": "photo-06",
+      "src": "assets/photos/photo-06.jpg",
+      "thumb": "assets/photos/thumb-06.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
+    },
+    {
+      "id": "photo-07",
+      "src": "assets/photos/photo-07.jpg",
+      "thumb": "assets/photos/thumb-07.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
+    },
+    {
+      "id": "photo-08",
+      "src": "assets/photos/photo-08.jpg",
+      "thumb": "assets/photos/thumb-08.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
+    },
+    {
+      "id": "photo-09",
+      "src": "assets/photos/photo-09.jpg",
+      "thumb": "assets/photos/thumb-09.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
+    },
+    {
+      "id": "photo-10",
+      "src": "assets/photos/photo-10.jpg",
+      "thumb": "assets/photos/thumb-10.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
+    },
+    {
+      "id": "photo-11",
+      "src": "assets/photos/photo-11.jpg",
+      "thumb": "assets/photos/thumb-11.jpg",
+      "title": "예진 결혼",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365"
+    },
+    {
+      "id": "photo-12",
+      "src": "assets/photos/photo-12.jpg",
+      "thumb": "assets/photos/thumb-12.jpg",
+      "title": "예진 청첩장",
+      "date": "2026-12-07",
+      "bandUrl": "https://www.band.us/band/59761282/post/365",
+      "caption": "2027. 3. 20. 오전 10:30 · 울산 JW 컨벤션 루미에르홀"
+    },
+    {
+      "id": "photo-13",
+      "src": "assets/photos/photo-13.jpg",
+      "thumb": "assets/photos/thumb-13.jpg",
+      "title": "소이 백일",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-14",
+      "src": "assets/photos/photo-14.jpg",
+      "thumb": "assets/photos/thumb-14.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-15",
+      "src": "assets/photos/photo-15.jpg",
+      "thumb": "assets/photos/thumb-15.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
     }
   ],
   "videos": [
     {
-      "id": "sample-video-01",
+      "id": "video-01",
       "type": "mp4",
-      "src": "assets/sample-video-01.mp4",
-      "thumb": "assets/video-01.png",
-      "title": "해 질 녘, 고향집에 불이 켜지면",
-      "caption": "수묵화 예시 영상입니다. 실제 가족 영상으로 바꾸면 이 카드에서 바로 재생됩니다.",
-      "duration": "0:11",
-      "date": "2026-11-10"
+      "src": "assets/videos/video-01.mp4",
+      "thumb": "assets/videos/video-01.jpg",
+      "title": "소이",
+      "duration": "0:09",
+      "date": "2026-11-20",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/364"
     },
     {
-      "id": "sample-video-02",
+      "id": "video-02",
       "type": "mp4",
-      "src": "assets/sample-video-02.mp4",
-      "thumb": "assets/video-02.png",
-      "title": "홍시 익는 언덕에서",
-      "caption": "수묵화 예시 영상입니다. YouTube 영상은 type을 youtube로 바꿔 주소만 넣으면 됩니다.",
+      "src": "assets/videos/video-02.mp4",
+      "thumb": "assets/videos/video-02.jpg",
+      "title": "소이",
+      "duration": "0:08",
+      "date": "2026-11-20",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "video-03",
+      "type": "mp4",
+      "src": "assets/videos/video-03.mp4",
+      "thumb": "assets/videos/video-03.jpg",
+      "title": "소이",
+      "duration": "0:09",
+      "date": "2026-11-20",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "video-04",
+      "type": "mp4",
+      "src": "assets/videos/video-04.mp4",
+      "thumb": "assets/videos/video-04.jpg",
+      "title": "소이",
+      "duration": "0:07",
+      "date": "2026-11-20",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "video-05",
+      "type": "mp4",
+      "src": "assets/videos/video-05.mp4",
+      "thumb": "assets/videos/video-05.jpg",
+      "title": "코스모스",
+      "duration": "1:18",
+      "date": "2026-09-25",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/361"
+    },
+    {
+      "id": "video-06",
+      "type": "mp4",
+      "src": "assets/videos/video-06.mp4",
+      "thumb": "assets/videos/video-06.jpg",
+      "title": "소이",
+      "duration": "0:08",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-07",
+      "type": "mp4",
+      "src": "assets/videos/video-07.mp4",
+      "thumb": "assets/videos/video-07.jpg",
+      "title": "소이",
+      "duration": "0:17",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-08",
+      "type": "mp4",
+      "src": "assets/videos/video-08.mp4",
+      "thumb": "assets/videos/video-08.jpg",
+      "title": "소이",
+      "duration": "0:09",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-09",
+      "type": "mp4",
+      "src": "assets/videos/video-09.mp4",
+      "thumb": "assets/videos/video-09.jpg",
+      "title": "소이",
       "duration": "0:11",
-      "date": "2026-10-02"
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-10",
+      "type": "mp4",
+      "src": "assets/videos/video-10.mp4",
+      "thumb": "assets/videos/video-10.jpg",
+      "title": "소이",
+      "duration": "0:16",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-11",
+      "type": "mp4",
+      "src": "assets/videos/video-11.mp4",
+      "thumb": "assets/videos/video-11.jpg",
+      "title": "소이",
+      "duration": "0:25",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-12",
+      "type": "mp4",
+      "src": "assets/videos/video-12.mp4",
+      "thumb": "assets/videos/video-12.jpg",
+      "title": "소이",
+      "duration": "0:13",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-13",
+      "type": "mp4",
+      "src": "assets/videos/video-13.mp4",
+      "thumb": "assets/videos/video-13.jpg",
+      "title": "소이",
+      "duration": "0:55",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-14",
+      "type": "mp4",
+      "src": "assets/videos/video-14.mp4",
+      "thumb": "assets/videos/video-14.jpg",
+      "title": "소이",
+      "duration": "0:05",
+      "date": "2026-08-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "video-15",
+      "type": "mp4",
+      "src": "assets/videos/video-15.mp4",
+      "thumb": "assets/videos/video-15.jpg",
+      "title": "이름지었단다 이소이",
+      "duration": "0:30",
+      "date": "2026-07-31",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/358"
     }
   ]
 }

@@ -5,7 +5,7 @@
 
 - 사용할 도메인: **https://010.podo.ne.kr/** (`CNAME` 파일에 `010.podo.ne.kr` 포함, GitHub `jejumoolay` 계정)
 - 사이트 폴더: `work/yeongcheon-home/`
-- 아직 실제 밴드 사진·영상은 넣지 않았습니다. **예시 수묵화 이미지 6장 + 예시 영상 2편**으로 화면을 채워 두었고, `data/media.json` 한 파일만 고치면 실제 사진·영상으로 바뀝니다.
+- 현재 내용: **`영천 고향집` 밴드 최신 사진 15장 + 최신 동영상 15편** (2026-12-22 동기화). `data/media.json` 한 파일만 고치면 다시 바뀝니다.
 
 ---
 
@@ -20,9 +20,10 @@
 | `assets/bgm.mp3` | 배경음악 「야들아~」 최적화본 (96 kbps, 44.1 kHz stereo, 2.02 MiB) |
 | `assets/bg-hanji-persimmon.png` | 한지 질감 + 감나무 홍시 수묵담채화 (첫 화면 사진첩·동영상방 배경, 1344×756) |
 | `assets/bg-changsal.png` | 한옥 창살 그림자 + 아침 햇살 한지 배경 (첫 화면 사진첩·동영상방에 은은하게 겹치는 배경, 1344×756) |
-| `assets/sample-01.png` ~ `sample-06.png` | 예시 갤러리 수묵화 6장 (1248×832) — 봄·여름·가을·겨울·마을·창살 너머 |
-| `assets/video-01.png`, `video-02.png` | 동영상방 예시 썸네일 (1344×756) |
-| `assets/sample-video-01.mp4`, `sample-video-02.mp4` | 예시 영상 (960×540, H.264, 소리 없음, 약 11초) |
+| `assets/photos/photo-01.jpg` ~ `photo-15.jpg` | 밴드 최신 사진 15장 (긴 변 최대 1400px, JPEG) |
+| `assets/photos/thumb-01.jpg` ~ `thumb-15.jpg` | 사진첩 카드용 4:3 썸네일 15장 (800×600, 세로 사진은 흐린 배경 위에 원본 비율로 배치) |
+| `assets/videos/video-01.mp4` ~ `video-15.mp4` | 밴드 최신 동영상 15편 (H.264/AAC, 경량화, 각 11MB 미만) |
+| `assets/videos/video-01.jpg` ~ `video-15.jpg` | 동영상방 썸네일 15장 (1280×720) |
 | `assets/favicon.svg` | 홍시 감 파비콘 |
 | `CNAME` | `010.podo.ne.kr` (GitHub Pages 사용자 도메인) |
 | `robots.txt`, `sitemap.xml`, `.nojekyll` | 검색 등록·GitHub Pages 보조 파일 |
@@ -106,6 +107,7 @@ python3 -m http.server 8000
 | `thumb` | — | 목록용 작은 사진 경로. 생략하면 `src`를 씀 |
 | `title` | — | 사진 아래/위에 보이는 제목 (카드 캡션·라이트박스 제목) |
 | `caption` | — | 라이트박스의 자세한 설명 |
+| `bandUrl` | — | 원글이 있는 밴드 게시글 주소. 라이트박스에 `밴드 원글 보기 →` 링크로 표시됨 |
 
 > 예시 수묵화 6장(`sample-01.png` ~ `sample-06.png`)은 실제 사진으로 교체한 뒤 지워도 됩니다.
 > 카드에서는 4:3으로 꽉 차게(cover) 보이고, **라이트박스를 열면 사진 전체가 잘리지 않게** 원래 비율 그대로 보입니다.
@@ -125,9 +127,12 @@ python3 -m http.server 8000
   "title": "해 질 녘 고향집",
   "caption": "가족이 함께 찍은 짧은 영상",
   "duration": "0:42",
-  "date": "2026-10-05"
+  "date": "2026-10-05",
+  "bandPostUrl": "https://www.band.us/band/59761282/post/364"
 }
 ```
+
+- `bandPostUrl`을 넣으면 영상 모달 아래에 `밴드 원글 보기 →` 링크가 표시됩니다.
 
 - 권장: **MP4 (H.264 + AAC)**, 720p 이하, 1편에 10~30MB 이하. 파일이 크면 YouTube에 '일부 공개'로 올려 ②를 쓰는 편이 가볍습니다.
 - `thumb`(썸네일 이미지, 16:9 권장)를 꼭 넣어 주세요. 없으면 빈 카드가 됩니다.
@@ -280,7 +285,14 @@ ffmpeg -i 원본.mp3 -map 0:a:0 -vn -map_metadata -1 \
 - `data/media.json`의 `site`에서 더 이상 쓰지 않는 문구 키(`subtitle`, `eyebrow`, `tagline`, `introTitle`, `introText`, `footerNote`)를 정리했습니다.
 - 검증: `esprima` 문법 검사, JSON 파싱, HTML 중복 id·로컬 링크·앵커, JS가 참조하는 `#id`, `data-site` 키, CSS 괄호·`url()`·변수, 미디어 파일 존재 확인 통과. 배포 후 `curl -sI https://jejumoolay.github.io/yeongcheon-home/` 200 OK 확인.
 
-### 6-6. 아직 남은 일
+### 6-6. 실제 밴드 최신 사진 15장 · 동영상 15편 반영 (2026-12-22)
 
-- **실제 밴드(영천 고향집) 사진·영상 반영**: 현재는 예시 수묵화 이미지 6장과 예시 영상 2편입니다. 실제 사진 확보 후 `data/media.json`만 교체하면 됩니다.
+- `영천 고향집` 밴드(`band.us/band/59761282`) 전체사진 최신순에서 **사진 15장**(최신 2026-12-07 ~ 2026-11-20)과 **동영상 필터 최신순 15편**(2026-11-20 ~ 2026-07-31)을 내려받아 반영했습니다. 예시 이미지·예시 영상은 삭제했습니다.
+- 사진: 밴드 원본(긴 변 1920)을 긴 변 **1400px**·JPEG 품질 83으로 최적화(`assets/photos/photo-NN.jpg`), 카드용 4:3 썸네일은 800×600(`thumb-NN.jpg`). 세로 사진이 4:3 카드에서 잘리지 않도록 흐린 배경 위에 원본 비율 그대로 얹었습니다.
+- 동영상: 밴드에서 직접 내려받은 원본 MP4(15편, 약 48MB)를 H.264 CRF 27·AAC 96k로 다시 인코딩해 약 21MB로 줄였습니다(`assets/videos/video-NN.mp4`, 최대 파일 video-05 10.9MB). 썸네일은 밴드 포스터를 16:9 1280×720으로 구성했습니다.
+- 각 사진에는 `bandUrl`, 각 영상에는 `bandPostUrl`을 넣어 라이트박스·영상 모달의 **`밴드 원글 보기 →`** 링크로 연결됩니다. 원본 파일(사진 15장·동영상 15편)과 메타데이터는 `work/yeongcheon-band-sync/`에 있습니다.
+- 검증: `esprima` JS 문법, `media.json` 15+15 항목·경로·날짜 내림차순, HTML 중복 id·로컬 링크·JS `#id` 참조, CSS 괄호·`url()`·변수 검사 모두 통과. `CNAME`은 계속 제외.
+
+### 6-7. 아직 남은 일
+
 - **도메인 `010.podo.ne.kr` 연결**: 사이트는 `https://jejumoolay.github.io/yeongcheon-home/`에 배포되어 있고, 사용자 도메인 DNS 연결은 별도 확인이 필요합니다.

@@ -1004,6 +1004,26 @@ button {
   color: rgba(246, 238, 221, 0.76);
 }
 
+.lb-source,
+.vm-source {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--persimmon-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.lb-source:hover,
+.lb-source:focus-visible,
+.vm-source:hover,
+.vm-source:focus-visible {
+  color: #fff6e6;
+}
+
 .lb-controls {
   display: inline-flex;
   align-items: center;
