@@ -5,7 +5,7 @@
 
 - 사용할 도메인: **https://010.podo.ne.kr/** (`CNAME` 파일에 `010.podo.ne.kr` 포함, GitHub `jejumoolay` 계정)
 - 사이트 폴더: `work/yeongcheon-home/`
-- 현재 내용: **`영천 고향집` 밴드 최신 사진 15장 + 최신 동영상 15편** (2026-12-22 동기화). `data/media.json` 한 파일만 고치면 다시 바뀝니다.
+- 현재 내용: **`영천 고향집` 밴드 최신 사진 30장 + 최신 동영상 30편** (2026-12-22 동기화). `data/media.json` 한 파일만 고치면 다시 바뀝니다.
 
 ---
 
@@ -20,10 +20,11 @@
 | `assets/bgm.mp3` | 배경음악 「야들아~」 최적화본 (96 kbps, 44.1 kHz stereo, 2.02 MiB) |
 | `assets/bg-hanji-persimmon.png` | 한지 질감 + 감나무 홍시 수묵담채화 (첫 화면 사진첩·동영상방 배경, 1344×756) |
 | `assets/bg-changsal.png` | 한옥 창살 그림자 + 아침 햇살 한지 배경 (첫 화면 사진첩·동영상방에 은은하게 겹치는 배경, 1344×756) |
-| `assets/photos/photo-01.jpg` ~ `photo-15.jpg` | 밴드 최신 사진 15장 (긴 변 최대 1400px, JPEG) |
-| `assets/photos/thumb-01.jpg` ~ `thumb-15.jpg` | 사진첩 카드용 4:3 썸네일 15장 (800×600, 세로 사진은 흐린 배경 위에 원본 비율로 배치) |
-| `assets/videos/video-01.mp4` ~ `video-15.mp4` | 밴드 최신 동영상 15편 (H.264/AAC, 경량화, 각 11MB 미만) |
-| `assets/videos/video-01.jpg` ~ `video-15.jpg` | 동영상방 썸네일 15장 (1280×720) |
+| `assets/photos/photo-01.jpg` ~ `photo-30.jpg` | 밴드 최신 사진 30장 (긴 변 최대 1400px, JPEG) |
+| `assets/photos/thumb-01.jpg` ~ `thumb-30.jpg` | 사진첩 카드용 4:3 썸네일 30장 (800×600, 세로 사진은 흐린 배경 위에 원본 비율로 배치) |
+| `assets/videos/video-01.mp4` ~ `video-30.mp4` | 밴드 최신 동영상 30편 (H.264/AAC, 경량화, 각 25MiB 미만) |
+| `assets/videos/video-01.jpg` ~ `video-30.jpg` | 동영상방 썸네일 30장 (1280×720) |
+| `assets/videos/poster-01.jpg` ~ `poster-30.jpg` | 흐르는 갤러리용 원본 비율 포스터 30장 (밴드 포스터 w520 그대로) |
 | `assets/favicon.svg` | 홍시 감 파비콘 |
 | `CNAME` | `010.podo.ne.kr` (GitHub Pages 사용자 도메인) |
 | `robots.txt`, `sitemap.xml`, `.nojekyll` | 검색 등록·GitHub Pages 보조 파일 |
@@ -38,7 +39,7 @@
   - 좁은 폰 화면에서는 1행 `로고 + 음악`, 2행 `메뉴`로 자연스럽게 줄바꿈됩니다.
 - **사진첩 = 첫 화면**:
   - 사이트에 들어오면 곧바로 한지·감나무 수묵화(`bg-hanji-persimmon.png`)와 창살(`bg-changsal.png`) 배경 위에서 **사진 두 줄이 반대 방향으로 천천히 흐르는 갤러리**가 첫 화면을 채웁니다.
-  - `data/media.json`의 `date` 기준 **최신순으로 정렬해 최대 15개**(`maxDisplayCount`)만 표시합니다.
+  - `data/media.json`의 `date` 기준 **최신순으로 정렬해 최대 30개**(`maxDisplayCount`)만 표시합니다.
   - 사진 카드에는 간단한 제목(있으면)만 표시하고, 긴 설명은 카드에 넣지 않습니다.
   - `흐르는 갤러리`(기본): 마우스를 올리거나 손을 대면 멈추고, 떼면 다시 흐릅니다.
   - `격자로 보기`: 정지된 그리드로 전환 (상단 토글 버튼).
@@ -47,7 +48,7 @@
     - 확대 상태에서 **끌어서 이동**, 모바일 **두 손가락 핀치 확대**
     - 좌우 버튼 · 키보드 `←` `→` · (100% 상태에서) 좌우 스와이프로 이전/다음 사진
     - `ESC` · `✕` 버튼 · 사진 바깥 어두운 곳 누르기로 닫기
-- **동영상방**: 흐르지 않는 **정지된 그리드 카드**(썸네일 + 간단한 제목만). `date` 기준 **최신순으로 최대 15편**까지 표시하고, 카드를 누르면 모달에서 재생됩니다.
+- **동영상방**: 흐르지 않는 **정지된 그리드 카드**(썸네일 + 간단한 제목만). `date` 기준 **최신순으로 최대 30편**까지 표시하고, 카드를 누르면 모달에서 재생됩니다.
   - `type: "mp4"` → HTML5 `<video>` 재생
   - `type: "youtube"` → YouTube iframe embed 재생 (`watch?v=`, `youtu.be/`, `shorts/`, `embed/` 주소 모두 인식)
   - 영상 모달이 열리면 배경음악은 잠시 작아지고, 닫으면 원래 볼륨으로 돌아옵니다.
@@ -292,6 +293,15 @@ ffmpeg -i 원본.mp3 -map 0:a:0 -vn -map_metadata -1 \
 - 동영상: 밴드에서 직접 내려받은 원본 MP4(15편, 약 48MB)를 H.264 CRF 27·AAC 96k로 다시 인코딩해 약 21MB로 줄였습니다(`assets/videos/video-NN.mp4`, 최대 파일 video-05 10.9MB). 썸네일은 밴드 포스터를 16:9 1280×720으로 구성했습니다.
 - 각 사진에는 `bandUrl`, 각 영상에는 `bandPostUrl`을 넣어 라이트박스·영상 모달의 **`밴드 원글 보기 →`** 링크로 연결됩니다. 원본 파일(사진 15장·동영상 15편)과 메타데이터는 `work/yeongcheon-band-sync/`에 있습니다.
 - 검증: `esprima` JS 문법, `media.json` 15+15 항목·경로·날짜 내림차순, HTML 중복 id·로컬 링크·JS `#id` 참조, CSS 괄호·`url()`·변수 검사 모두 통과. `CNAME`은 계속 제외.
+
+### 6-8. 밴드 최신 사진 30장 · 동영상 30편으로 확대 (2026-12-22)
+
+- 6-6의 최신 15장·15편에 이어, 밴드 **전체사진 최신순 16~30번째 사진 15장**(2026-11-20 ~ 2026-02-18)과 **영상 필터 16~30번째 동영상 15편**(2026-02-18 ~ 2023-09-28)을 추가로 내려받아 반영했습니다.
+- 사진 16~30: `assets/photos/photo-16..30.jpg`(긴 변 최대 1400px·JPEG q83) + `thumb-16..30.jpg`(800×600). 23번(가을 하늘)은 원본이 PNG라 JPEG로 변환했습니다.
+- 동영상 16~30: `assets/videos/video-16..30.mp4`(H.264 CRF 27·AAC 96k·faststart; `video-25`는 2분 58초로 CRF 27 결과가 25MiB를 넘어 **CRF 30(24.2MiB)**으로 인코딩). 카드 썸네일 `video-16..30.jpg`(1280×720), 흐르는 갤러리용 `poster-16..30.jpg`(밴드 포스터 w520 원본 비율).
+- `data/media.json`: `gallery` 30개 + `videos` 30개 (날짜 내림차순, `maxDisplayCount: 30` 유지). 각 항목에 `bandUrl` / `bandPostUrl` 포함.
+- 원본 파일(사진 30장·동영상 30편)과 메타데이터는 `work/yeongcheon-band-sync/`의 `manifest.json`(30+30)·`photos-orig/`·`videos/`·`posters/`에 있습니다.
+- 검증: `esprima` JS 문법, JSON 파싱·30+30 개수·파일 존재·각 동영상 25MiB 미만·날짜 내림차순, HTML/CSS 검사 통과.
 
 ### 6-7. 아직 남은 일
 

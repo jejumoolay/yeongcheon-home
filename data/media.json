@@ -129,6 +129,126 @@
       "title": "소이",
       "date": "2026-11-20",
       "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-16",
+      "src": "assets/photos/photo-16.jpg",
+      "thumb": "assets/photos/thumb-16.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-17",
+      "src": "assets/photos/photo-17.jpg",
+      "thumb": "assets/photos/thumb-17.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-18",
+      "src": "assets/photos/photo-18.jpg",
+      "thumb": "assets/photos/thumb-18.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-19",
+      "src": "assets/photos/photo-19.jpg",
+      "thumb": "assets/photos/thumb-19.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-20",
+      "src": "assets/photos/photo-20.jpg",
+      "thumb": "assets/photos/thumb-20.jpg",
+      "title": "소이 백일",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-21",
+      "src": "assets/photos/photo-21.jpg",
+      "thumb": "assets/photos/thumb-21.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-22",
+      "src": "assets/photos/photo-22.jpg",
+      "thumb": "assets/photos/thumb-22.jpg",
+      "title": "소이",
+      "date": "2026-11-20",
+      "bandUrl": "https://www.band.us/band/59761282/post/364"
+    },
+    {
+      "id": "photo-23",
+      "src": "assets/photos/photo-23.jpg",
+      "thumb": "assets/photos/thumb-23.jpg",
+      "title": "가을 하늘",
+      "date": "2026-09-11",
+      "bandUrl": "https://www.band.us/band/59761282/post/360"
+    },
+    {
+      "id": "photo-24",
+      "src": "assets/photos/photo-24.jpg",
+      "thumb": "assets/photos/thumb-24.jpg",
+      "title": "소이",
+      "date": "2026-08-12",
+      "bandUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "photo-25",
+      "src": "assets/photos/photo-25.jpg",
+      "thumb": "assets/photos/thumb-25.jpg",
+      "title": "소이",
+      "date": "2026-08-12",
+      "bandUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "photo-26",
+      "src": "assets/photos/photo-26.jpg",
+      "thumb": "assets/photos/thumb-26.jpg",
+      "title": "소이",
+      "date": "2026-08-12",
+      "bandUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "photo-27",
+      "src": "assets/photos/photo-27.jpg",
+      "thumb": "assets/photos/thumb-27.jpg",
+      "title": "소이",
+      "date": "2026-08-12",
+      "bandUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "photo-28",
+      "src": "assets/photos/photo-28.jpg",
+      "thumb": "assets/photos/thumb-28.jpg",
+      "title": "소이",
+      "date": "2026-08-12",
+      "bandUrl": "https://www.band.us/band/59761282/post/359"
+    },
+    {
+      "id": "photo-29",
+      "src": "assets/photos/photo-29.jpg",
+      "thumb": "assets/photos/thumb-29.jpg",
+      "title": "동혁 출산",
+      "date": "2026-07-29",
+      "bandUrl": "https://www.band.us/band/59761282/post/357"
+    },
+    {
+      "id": "photo-30",
+      "src": "assets/photos/photo-30.jpg",
+      "thumb": "assets/photos/thumb-30.jpg",
+      "title": "가족사진",
+      "date": "2026-02-18",
+      "bandUrl": "https://www.band.us/band/59761282/post/356"
     }
   ],
   "videos": [
@@ -281,6 +401,156 @@
       "duration": "0:30",
       "date": "2026-07-31",
       "bandPostUrl": "https://www.band.us/band/59761282/post/358"
+    },
+    {
+      "id": "video-16",
+      "type": "mp4",
+      "src": "assets/videos/video-16.mp4",
+      "thumb": "assets/videos/video-16.jpg",
+      "title": "가족 모임",
+      "duration": "0:45",
+      "date": "2026-02-18",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/356"
+    },
+    {
+      "id": "video-17",
+      "type": "mp4",
+      "src": "assets/videos/video-17.mp4",
+      "thumb": "assets/videos/video-17.jpg",
+      "title": "해성이",
+      "duration": "0:39",
+      "date": "2025-08-05",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/350"
+    },
+    {
+      "id": "video-18",
+      "type": "mp4",
+      "src": "assets/videos/video-18.mp4",
+      "thumb": "assets/videos/video-18.jpg",
+      "title": "해성이",
+      "duration": "1:09",
+      "date": "2025-08-05",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/350"
+    },
+    {
+      "id": "video-19",
+      "type": "mp4",
+      "src": "assets/videos/video-19.mp4",
+      "thumb": "assets/videos/video-19.jpg",
+      "title": "해성이",
+      "duration": "1:29",
+      "date": "2025-08-05",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/350"
+    },
+    {
+      "id": "video-20",
+      "type": "mp4",
+      "src": "assets/videos/video-20.mp4",
+      "thumb": "assets/videos/video-20.jpg",
+      "title": "해성이",
+      "duration": "1:02",
+      "date": "2025-08-05",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/350"
+    },
+    {
+      "id": "video-21",
+      "type": "mp4",
+      "src": "assets/videos/video-21.mp4",
+      "thumb": "assets/videos/video-21.jpg",
+      "title": "해성이",
+      "duration": "1:06",
+      "date": "2025-08-05",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/350"
+    },
+    {
+      "id": "video-22",
+      "type": "mp4",
+      "src": "assets/videos/video-22.mp4",
+      "thumb": "assets/videos/video-22.jpg",
+      "title": "해성이",
+      "duration": "0:54",
+      "date": "2025-05-12",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/346"
+    },
+    {
+      "id": "video-23",
+      "type": "mp4",
+      "src": "assets/videos/video-23.mp4",
+      "thumb": "assets/videos/video-23.jpg",
+      "title": "유이",
+      "duration": "0:58",
+      "date": "2025-04-30",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/345"
+    },
+    {
+      "id": "video-24",
+      "type": "mp4",
+      "src": "assets/videos/video-24.mp4",
+      "thumb": "assets/videos/video-24.jpg",
+      "title": "유이",
+      "duration": "0:58",
+      "date": "2025-04-30",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/344"
+    },
+    {
+      "id": "video-25",
+      "type": "mp4",
+      "src": "assets/videos/video-25.mp4",
+      "thumb": "assets/videos/video-25.jpg",
+      "title": "지리산 바래봉",
+      "duration": "2:58",
+      "date": "2025-01-13",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/341"
+    },
+    {
+      "id": "video-26",
+      "type": "mp4",
+      "src": "assets/videos/video-26.mp4",
+      "thumb": "assets/videos/video-26.jpg",
+      "title": "해성이",
+      "duration": "1:07",
+      "date": "2024-12-03",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/338"
+    },
+    {
+      "id": "video-27",
+      "type": "mp4",
+      "src": "assets/videos/video-27.mp4",
+      "thumb": "assets/videos/video-27.jpg",
+      "title": "동윤이 결혼식",
+      "duration": "0:11",
+      "date": "2023-10-14",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/322"
+    },
+    {
+      "id": "video-28",
+      "type": "mp4",
+      "src": "assets/videos/video-28.mp4",
+      "thumb": "assets/videos/video-28.jpg",
+      "title": "동윤이 결혼식",
+      "duration": "0:11",
+      "date": "2023-10-14",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/322"
+    },
+    {
+      "id": "video-29",
+      "type": "mp4",
+      "src": "assets/videos/video-29.mp4",
+      "thumb": "assets/videos/video-29.jpg",
+      "title": "TV에 나온 유이",
+      "duration": "0:21",
+      "date": "2023-09-29",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/321"
+    },
+    {
+      "id": "video-30",
+      "type": "mp4",
+      "src": "assets/videos/video-30.mp4",
+      "thumb": "assets/videos/video-30.jpg",
+      "title": "추석",
+      "duration": "1:00",
+      "date": "2023-09-28",
+      "bandPostUrl": "https://www.band.us/band/59761282/post/320"
     }
   ]
 }
