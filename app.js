@@ -8,7 +8,7 @@
   'use strict';
 
   var MAX_SCALE = 4;
-  var DEFAULT_MAX_DISPLAY = 15;
+  var DEFAULT_MAX_DISPLAY = 30;
   var DEFAULT_BAND_URL = 'https://www.band.us/band/59761282/post';
   var DEFAULT_BAND_ALBUM_URL = 'https://www.band.us/band/59761282/album';
   var doc = document;
@@ -35,8 +35,10 @@
     videos: [],
     view: 'gallery',
     mode: 'flow',
+    videoMode: 'flow',
     mediaLoaded: false,
     marqueeBuilt: false,
+    videoMarqueeBuilt: false,
     reducedMotion: false,
     lb: {
       open: false, index: 0, scale: 1, tx: 0, ty: 0,
@@ -222,7 +224,11 @@
     if (state.view === 'gallery' && state.mode === 'flow') {
       state.marqueeBuilt = false;
     }
+    if (state.view === 'videos' && state.videoMode === 'flow') {
+      state.videoMarqueeBuilt = false;
+    }
     applyModeUI();
+    applyVideoModeUI();
   }
 
   function createPhotoCard(item, index, opts) {
@@ -236,7 +242,7 @@
       btn.setAttribute('aria-hidden', 'true');
     }
     var img = el('img');
-    img.src = item.thumb || item.src;
+    img.src = opts.flowMode ? item.src : (item.thumb || item.src);
     img.alt = opts.cloneMode ? '' : photoAlt(item);
     img.loading = opts.eager ? 'eager' : 'lazy';
     img.decoding = 'async';
@@ -268,48 +274,133 @@
   function buildMarquee() {
     var stage = $('#marqueeStage');
     if (!stage || !state.gallery.length) return;
-    var rows = $$('.marquee-row', stage);
-    var buckets = [[], []];
-    state.gallery.forEach(function (item, i) {
-      buckets[i % 2].push({ item: item, index: i });
-    });
+    var row = $('.marquee-row', stage);
+    if (!row) return;
+    var track = $('.marquee-track', row);
+    if (!track) return;
     var viewportW = window.innerWidth || 1200;
-    var built = true;
-
-    rows.forEach(function (row, r) {
-      var track = $('.marquee-track', row);
-      if (!track) return;
-      track.innerHTML = '';
-      var entries = buckets[r];
-      if (!entries.length) {
-        row.hidden = true;
-        return;
-      }
-      row.hidden = false;
-      var group = el('div', 'marquee-group');
-      entries.forEach(function (entry) {
-        group.appendChild(createPhotoCard(entry.item, entry.index, { eager: true }));
-      });
-      track.appendChild(group);
-      var gw = group.getBoundingClientRect().width;
-      if (!gw || gw < 50) {
-        /* 화면에 보이지 않을 때 측정되면 다음 표시 때 다시 만든다 */
-        built = false;
-        return;
-      }
-      var copies = Math.max(4, Math.ceil((viewportW * 2) / gw) + 1);
-      for (var c = 1; c < copies; c++) {
-        var clone = group.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        $$('button', clone).forEach(function (b) { b.tabIndex = -1; });
-        track.appendChild(clone);
-      }
-      var speed = r === 0 ? 36 : 30; /* px/sec */
-      var duration = Math.max(18, gw / speed);
-      track.style.setProperty('--shift', gw.toFixed(1) + 'px');
-      track.style.setProperty('--marquee-duration', duration.toFixed(1) + 's');
+    track.innerHTML = '';
+    row.hidden = false;
+    var group = el('div', 'marquee-group');
+    state.gallery.forEach(function (item, i) {
+      group.appendChild(createPhotoCard(item, i, { eager: true, flowMode: true }));
     });
-    state.marqueeBuilt = built;
+    track.appendChild(group);
+    var gw = group.getBoundingClientRect().width;
+    if (!gw || gw < 50) {
+      state.marqueeBuilt = false;
+      return;
+    }
+    var copies = Math.max(3, Math.ceil((viewportW * 2) / gw) + 1);
+    for (var c = 1; c < copies; c++) {
+      var clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      $$('button', clone).forEach(function (b) { b.tabIndex = -1; });
+      track.appendChild(clone);
+    }
+    var speed = viewportW < 768 ? 44 : 58; /* px/sec */
+    var duration = Math.max(24, gw / speed);
+    track.style.setProperty('--shift', gw.toFixed(1) + 'px');
+    track.style.setProperty('--marquee-duration', duration.toFixed(1) + 's');
+    state.marqueeBuilt = true;
+  }
+
+  function videoPosterForFlow(video) {
+    if (video && video.id && /^video-\d+$/.test(video.id)) {
+      return 'assets/videos/poster-' + video.id.replace('video-', '') + '.jpg';
+    }
+    return video && video.thumb ? video.thumb : '';
+  }
+
+  function createVideoCard(video, i, opts) {
+    opts = opts || {};
+    var card = el('button', 'video-card');
+    card.type = 'button';
+    card.setAttribute('data-video-index', String(i));
+    card.setAttribute('aria-label', '영상 재생: ' + (video.title || ('영상 ' + (i + 1))));
+
+    var thumb = el('span', 'video-thumb');
+    var imgSrc = opts.flowMode ? videoPosterForFlow(video) : video.thumb;
+    if (imgSrc) {
+      var img = el('img');
+      img.src = imgSrc;
+      img.alt = '';
+      img.loading = opts.eager ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      thumb.appendChild(img);
+    }
+    var badge = el('span', 'play-badge');
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>';
+    thumb.appendChild(badge);
+    if (video.duration) thumb.appendChild(el('span', 'video-duration', video.duration));
+    card.appendChild(thumb);
+
+    if (video.title) {
+      var info = el('span', 'video-info');
+      info.appendChild(el('span', 'video-title', video.title));
+      card.appendChild(info);
+    }
+    return card;
+  }
+
+  function buildVideoMarquee() {
+    var stage = $('#videoMarqueeStage');
+    if (!stage || !state.videos.length) return;
+    var row = $('.marquee-row', stage);
+    if (!row) return;
+    var track = $('.marquee-track', row);
+    if (!track) return;
+    var viewportW = window.innerWidth || 1200;
+    track.innerHTML = '';
+    row.hidden = false;
+    var group = el('div', 'marquee-group');
+    state.videos.forEach(function (video, i) {
+      group.appendChild(createVideoCard(video, i, { eager: true, flowMode: true }));
+    });
+    track.appendChild(group);
+    var gw = group.getBoundingClientRect().width;
+    if (!gw || gw < 50) {
+      state.videoMarqueeBuilt = false;
+      return;
+    }
+    var copies = Math.max(3, Math.ceil((viewportW * 2) / gw) + 1);
+    for (var c = 1; c < copies; c++) {
+      var clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      $$('button', clone).forEach(function (b) { b.tabIndex = -1; });
+      track.appendChild(clone);
+    }
+    var speed = viewportW < 768 ? 44 : 58; /* px/sec */
+    var duration = Math.max(24, gw / speed);
+    track.style.setProperty('--shift', gw.toFixed(1) + 'px');
+    track.style.setProperty('--marquee-duration', duration.toFixed(1) + 's');
+    state.videoMarqueeBuilt = true;
+  }
+
+  function applyVideoModeUI() {
+    var stage = $('#videoMarqueeStage');
+    var grid = $('#videoGrid');
+    if (!stage || !grid) return;
+    var isGrid = state.videoMode === 'grid';
+    if (state.videos.length) {
+      stage.hidden = isGrid;
+      grid.hidden = !isGrid;
+    }
+    $$('.video-mode-btn').forEach(function (btn) {
+      var active = btn.getAttribute('data-video-mode') === state.videoMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (!isGrid && state.view === 'videos' && state.videos.length) {
+      if (!state.videoMarqueeBuilt) requestAnimationFrame(buildVideoMarquee);
+    }
+  }
+
+  function setVideoMode(mode) {
+    state.videoMode = (mode === 'grid') ? 'grid' : 'flow';
+    if (state.view === 'videos') applyVideoModeUI();
   }
 
   function applyModeUI() {
@@ -321,7 +412,7 @@
       stage.hidden = isGrid;
       grid.hidden = !isGrid;
     }
-    $$('.mode-btn').forEach(function (btn) {
+    $$('.mode-btn:not(.video-mode-btn)').forEach(function (btn) {
       var active = btn.getAttribute('data-mode') === state.mode;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -338,45 +429,21 @@
 
   function renderVideos() {
     var grid = $('#videoGrid');
+    var stage = $('#videoMarqueeStage');
     var empty = $('#videoEmpty');
     if (!grid) return;
     grid.innerHTML = '';
     if (empty) empty.hidden = true;
     if (!state.videos.length) {
+      if (stage) stage.hidden = true;
+      grid.hidden = true;
       showEmpty('#videoEmpty', '아직 올라온 영상이 없습니다. data/media.json의 videos에 영상을 추가해 주세요.');
       return;
     }
     state.videos.forEach(function (video, i) {
-      var card = el('button', 'video-card');
-      card.type = 'button';
-      card.setAttribute('aria-label', '영상 재생: ' + (video.title || ('영상 ' + (i + 1))));
-
-      var thumb = el('span', 'video-thumb');
-      if (video.thumb) {
-        var img = el('img');
-        img.src = video.thumb;
-        img.alt = '';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.draggable = false;
-        thumb.appendChild(img);
-      }
-      var badge = el('span', 'play-badge');
-      badge.setAttribute('aria-hidden', 'true');
-      badge.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>';
-      thumb.appendChild(badge);
-      if (video.duration) thumb.appendChild(el('span', 'video-duration', video.duration));
-      card.appendChild(thumb);
-
-      if (video.title) {
-        var info = el('span', 'video-info');
-        info.appendChild(el('span', 'video-title', video.title));
-        card.appendChild(info);
-      }
-
-      card.addEventListener('click', function () { openVideo(video); });
-      grid.appendChild(card);
+      grid.appendChild(createVideoCard(video, i, {}));
     });
+    state.videoMarqueeBuilt = false;
   }
 
   /* ========================================================================
@@ -411,6 +478,10 @@
     if (view === 'gallery' && state.mediaLoaded) {
       state.marqueeBuilt = false;
       applyModeUI();
+    }
+    if (view === 'videos' && state.mediaLoaded) {
+      state.videoMarqueeBuilt = false;
+      applyVideoModeUI();
     }
 
     if (changed && opts.scroll !== false) {
@@ -1099,33 +1170,57 @@
      ======================================================================== */
 
   function onResize() {
-    if (state.view !== 'gallery' || state.mode !== 'flow' || !state.mediaLoaded || !state.gallery.length) return;
+    if (!state.mediaLoaded) return;
     clearTimeout(onResize.timer);
-    onResize.timer = setTimeout(buildMarquee, 180);
+    onResize.timer = setTimeout(function () {
+      if (state.view === 'gallery' && state.mode === 'flow' && state.gallery.length) {
+        buildMarquee();
+      } else if (state.view === 'videos' && state.videoMode === 'flow' && state.videos.length) {
+        buildVideoMarquee();
+      }
+    }, 180);
   }
 
   function init() {
     state.reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (state.reducedMotion) state.mode = 'grid';
+    if (state.reducedMotion) {
+      state.mode = 'grid';
+      state.videoMode = 'grid';
+    }
 
     /* 마퀴 터치 일시정지: 손을 대는 동안 멈추고, 뗀 뒤 잠시 후 다시 흐름 */
-    var stage = $('#marqueeStage');
-    if (stage) {
+    ['#marqueeStage', '#videoMarqueeStage'].forEach(function (sel) {
+      var st = $(sel);
+      if (!st) return;
       var resumeTimer = 0;
-      stage.addEventListener('touchstart', function () {
+      st.addEventListener('touchstart', function () {
         clearTimeout(resumeTimer);
-        stage.classList.add('is-touching');
+        st.classList.add('is-touching');
       }, { passive: true });
       var resume = function () {
         clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(function () { stage.classList.remove('is-touching'); }, 2200);
+        resumeTimer = setTimeout(function () { st.classList.remove('is-touching'); }, 2200);
       };
-      stage.addEventListener('touchend', resume, { passive: true });
-      stage.addEventListener('touchcancel', resume, { passive: true });
+      st.addEventListener('touchend', resume, { passive: true });
+      st.addEventListener('touchcancel', resume, { passive: true });
+    });
+
+    /* 동영상 카드 클릭 위임 (마퀴 복제본 포함) */
+    var viewVideos = $('#view-videos');
+    if (viewVideos) {
+      viewVideos.addEventListener('click', function (e) {
+        var card = e.target && e.target.closest ? e.target.closest('.video-card[data-video-index]') : null;
+        if (!card) return;
+        var idx = parseInt(card.getAttribute('data-video-index'), 10);
+        if (isFinite(idx) && state.videos[idx]) openVideo(state.videos[idx]);
+      });
     }
 
-    $$('.mode-btn').forEach(function (btn) {
+    $$('.mode-btn:not(.video-mode-btn)').forEach(function (btn) {
       btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode')); });
+    });
+    $$('.video-mode-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { setVideoMode(btn.getAttribute('data-video-mode')); });
     });
 
     /* 로고·현재 메뉴를 다시 누르면 첫 화면 맨 위로 */

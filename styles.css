@@ -598,8 +598,82 @@ button {
   padding-right: var(--gap);
 }
 
-.marquee-group .photo-card {
-  width: clamp(210px, min(29vw, 42vh), 440px);
+.marquee-group .photo-card,
+.marquee-group .video-card {
+  position: relative;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(86, 68, 46, 0.24);
+  box-shadow: 0 16px 38px rgba(70, 50, 22, 0.18);
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+
+.marquee-group .photo-card img,
+.marquee-group .video-card .video-thumb,
+.marquee-group .video-card .video-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  aspect-ratio: auto;
+}
+
+.marquee-group .video-card .video-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(180deg, rgba(28, 22, 15, 0) 0%, rgba(28, 22, 15, 0.68) 100%);
+  color: #fbf4e6;
+  pointer-events: none;
+}
+
+.marquee-group .video-card .video-title {
+  color: #fbf4e6;
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+}
+
+/* 폰(모바일): 9:16 세로 화면에 꽉 차게 한 줄로 가로 흐름 */
+@media (max-width: 767px) {
+  .marquee-stage {
+    --gap: 14px;
+    padding: 8px 0 12px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  }
+
+  .marquee-group .photo-card,
+  .marquee-group .video-card {
+    height: clamp(410px, calc(100svh - 210px), 680px);
+    width: auto;
+    max-width: calc(100vw - 32px);
+    aspect-ratio: 9 / 16;
+  }
+
+  .marquee-group .photo-card .photo-caption,
+  .marquee-group .video-card .video-info {
+    opacity: 1;
+  }
+}
+
+/* PC(데스크톱): 16:9 와이드로 크게 한 줄로 흐름 */
+@media (min-width: 768px) {
+  .marquee-stage {
+    --gap: clamp(18px, 2vw, 28px);
+    padding: clamp(12px, 2vw, 24px) 0;
+  }
+
+  .marquee-group .photo-card,
+  .marquee-group .video-card {
+    height: clamp(320px, calc(100svh - 235px), 600px);
+    width: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @keyframes marquee-left {
@@ -710,7 +784,7 @@ button {
 
 .videos-body {
   flex: 1 0 auto;
-  padding-top: clamp(24px, 4vw, 48px);
+  padding-top: clamp(10px, 1.6vw, 18px);
   padding-bottom: clamp(16px, 2.4vw, 26px);
 }
 

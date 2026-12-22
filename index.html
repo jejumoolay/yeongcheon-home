@@ -85,9 +85,6 @@
         <div class="marquee-row" data-dir="left">
           <div class="marquee-track"></div>
         </div>
-        <div class="marquee-row" data-dir="right">
-          <div class="marquee-track"></div>
-        </div>
       </div>
 
       <div class="gallery-body container">
@@ -106,8 +103,21 @@
     <section class="view view-videos" id="view-videos" data-view="videos" aria-label="동영상방" hidden>
       <h1 class="sr-only">영천 고향집 동영상방</h1>
 
+      <div class="gallery-toolbar container">
+        <div class="mode-toggle" role="group" aria-label="동영상방 보기 방식">
+          <button type="button" class="mode-btn video-mode-btn is-active" data-video-mode="flow" aria-pressed="true">흐르는 갤러리</button>
+          <button type="button" class="mode-btn video-mode-btn" data-video-mode="grid" aria-pressed="false">격자로 보기</button>
+        </div>
+      </div>
+
+      <div class="marquee-stage video-marquee-stage" id="videoMarqueeStage" aria-label="흐르는 동영상 갤러리">
+        <div class="marquee-row" data-dir="left">
+          <div class="marquee-track"></div>
+        </div>
+      </div>
+
       <div class="videos-body container">
-        <div class="video-grid" id="videoGrid"></div>
+        <div class="video-grid" id="videoGrid" hidden></div>
         <p class="empty-note" id="videoEmpty" hidden></p>
       </div>
 
