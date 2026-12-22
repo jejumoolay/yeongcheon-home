@@ -123,6 +123,8 @@ button {
 }
 
 .container {
+  box-sizing: border-box;
+  width: 100%;
   max-width: var(--maxw);
   margin-left: auto;
   margin-right: auto;
@@ -703,10 +705,13 @@ button {
 
 .gallery-body {
   flex: 1 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   padding-bottom: clamp(16px, 2.4vw, 26px);
 }
 
 .gallery-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: clamp(12px, 2vw, 22px);
@@ -784,15 +789,18 @@ button {
 
 .videos-body {
   flex: 1 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   padding-top: clamp(10px, 1.6vw, 18px);
   padding-bottom: clamp(16px, 2.4vw, 26px);
 }
 
 .video-grid {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: clamp(18px, 2.8vw, 32px);
 }
 
@@ -1347,12 +1355,6 @@ button {
   }
 }
 
-@media (max-width: 900px) {
-  .marquee-group .photo-card {
-    width: clamp(200px, 46vw, 360px);
-  }
-}
-
 @media (max-width: 780px) {
   :root {
     --header-h: 108px;
@@ -1380,6 +1382,29 @@ button {
   }
 }
 
+@media (max-width: 767px) {
+  .video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .video-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #1f1a15;
+  }
+
+  .video-thumb img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
 @media (max-width: 560px) {
   .music-control {
     gap: 2px;
@@ -1392,10 +1417,6 @@ button {
 
   .nav-link {
     padding: 0.4em 0.85em;
-  }
-
-  .marquee-group .photo-card {
-    width: clamp(180px, 68vw, 320px);
   }
 
   .lb-bottom {
