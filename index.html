@@ -143,16 +143,17 @@
       <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="닫기 (ESC)">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
-      <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="이전 사진 (왼쪽 화살표)">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="다음 사진 (오른쪽 화살표)">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-
-      <div class="lb-stage" id="lbStage">
-        <div class="lb-zoom" id="lbZoom">
-          <img id="lbImage" alt="" draggable="false">
+      <div class="lb-stage-wrap">
+        <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="이전 사진 (왼쪽 화살표)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="다음 사진 (오른쪽 화살표)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lb-stage" id="lbStage">
+          <div class="lb-zoom" id="lbZoom">
+            <img id="lbImage" alt="" draggable="false">
+          </div>
         </div>
       </div>
 
@@ -170,6 +171,10 @@
         </div>
         <p class="lb-counter" id="lbCounter"></p>
       </div>
+
+      <!-- 밴드 원글 본문·댓글 패널 (사진 상세보기 아래, 스크롤 가능) -->
+      <section class="post-panel lb-post-panel" id="lbPostPanel" aria-label="밴드 원글과 댓글" hidden></section>
+
       <p class="lb-tip">휠 · + 버튼 · 두 번 탭으로 확대, 끌어서 이동 · ← → 사진 이동 · ESC 닫기</p>
     </div>
   </div>
@@ -187,6 +192,8 @@
         <p id="vmCaption"></p>
         <a class="vm-source" id="vmSource" target="_blank" rel="noopener noreferrer" hidden>밴드 원글 보기 →</a>
       </div>
+      <!-- 밴드 원글 본문·댓글 패널 (동영상 상세보기 아래, 스크롤 가능) -->
+      <section class="post-panel vm-post-panel" id="vmPostPanel" aria-label="밴드 원글과 댓글" hidden></section>
     </div>
   </div>
 

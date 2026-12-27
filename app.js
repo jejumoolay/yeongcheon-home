@@ -33,6 +33,7 @@
     },
     gallery: [],
     videos: [],
+    posts: {},
     view: 'gallery',
     mode: 'flow',
     videoMode: 'flow',
@@ -60,9 +61,15 @@
     return item.caption ? (title + ' — ' + item.caption) : title;
   }
 
+  function postIdFromUrl(url) {
+    var m = String(url || '').match(/\/post\/(\d+)/);
+    return m ? m[1] : '';
+  }
+
   function normalizeGallery(list) {
     if (!Array.isArray(list)) return [];
     return list.filter(function (it) { return it && it.src; }).map(function (it, i) {
+      var bandUrl = it.bandUrl ? String(it.bandUrl) : '';
       return {
         id: it.id ? String(it.id) : ('photo-' + (i + 1)),
         src: String(it.src),
@@ -70,7 +77,8 @@
         title: it.title ? String(it.title) : '',
         caption: it.caption ? String(it.caption) : '',
         date: it.date ? String(it.date) : '',
-        bandUrl: it.bandUrl ? String(it.bandUrl) : ''
+        bandUrl: bandUrl,
+        postId: it.postId ? String(it.postId) : postIdFromUrl(bandUrl)
       };
     });
   }
@@ -78,6 +86,7 @@
   function normalizeVideos(list) {
     if (!Array.isArray(list)) return [];
     return list.filter(function (it) { return it && (it.src || it.id); }).map(function (it, i) {
+      var bandPostUrl = (it.bandPostUrl || it.bandUrl) ? String(it.bandPostUrl || it.bandUrl) : '';
       return {
         id: it.id ? String(it.id) : ('video-' + (i + 1)),
         type: it.type ? String(it.type).toLowerCase() : 'mp4',
@@ -87,7 +96,8 @@
         caption: it.caption ? String(it.caption) : '',
         duration: it.duration ? String(it.duration) : '',
         date: it.date ? String(it.date) : '',
-        bandPostUrl: (it.bandPostUrl || it.bandUrl) ? String(it.bandPostUrl || it.bandUrl) : ''
+        bandPostUrl: bandPostUrl,
+        postId: it.postId ? String(it.postId) : postIdFromUrl(bandPostUrl)
       };
     });
   }
@@ -167,6 +177,7 @@
       .then(function (data) {
         data = data || {};
         state.site = data.site || {};
+        state.posts = (data.posts && typeof data.posts === 'object' && !Array.isArray(data.posts)) ? data.posts : {};
         readConfig(data);
         state.gallery = sortByDateDesc(normalizeGallery(data.gallery)).slice(0, state.config.maxDisplayCount);
         state.videos = sortByDateDesc(normalizeVideos(data.videos)).slice(0, state.config.maxDisplayCount);
@@ -692,6 +703,7 @@
     caption: $('#lbCaption'),
     counter: $('#lbCounter'),
     source: $('#lbSource'),
+    postPanel: $('#lbPostPanel'),
     zoomLabel: $('#lbZoomLabel'),
     zoomIn: $('#lbZoomIn'),
     zoomOut: $('#lbZoomOut'),
@@ -700,6 +712,119 @@
     prev: $('#lbPrev'),
     next: $('#lbNext')
   };
+
+  /* ========================================================================
+     밴드 원글 본문·댓글 패널 (사진 라이트박스 / 동영상 모달 공용)
+     모든 텍스트는 textContent 로만 넣는다 (innerHTML 사용 금지).
+     ======================================================================== */
+
+  function safeHttpUrl(url) {
+    var s = String(url || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function clearChildren(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function postDateText(post) {
+    return String(post.datetimeText || post.datetime || post.date || '');
+  }
+
+  function commentDateText(comment) {
+    return String(comment.dateText || comment.date || '');
+  }
+
+  function postForItem(item) {
+    if (!item) return null;
+    var posts = state.posts || {};
+    var pid = item.postId || postIdFromUrl(item.bandUrl || item.bandPostUrl || '');
+    if (!pid) return null;
+    var post = posts[pid];
+    return (post && typeof post === 'object') ? post : null;
+  }
+
+  function buildPostPanel(container, post, bandUrl) {
+    clearChildren(container);
+
+    var head = el('div', 'pp-head');
+    if (post.author) head.appendChild(el('strong', 'pp-author', String(post.author)));
+    var dt = postDateText(post);
+    if (dt) {
+      if (post.author) {
+        var dot = el('span', 'pp-dot', '·');
+        dot.setAttribute('aria-hidden', 'true');
+        head.appendChild(dot);
+      }
+      var time = el('time', 'pp-date', dt);
+      if (post.datetime) time.setAttribute('datetime', String(post.datetime));
+      head.appendChild(time);
+    }
+    if (head.childNodes.length) container.appendChild(head);
+
+    var text = (post.text === undefined || post.text === null) ? '' : String(post.text);
+    if (text.trim() !== '') container.appendChild(el('p', 'pp-text', text));
+
+    var comments = Array.isArray(post.comments) ? post.comments : [];
+    var cWrap = el('div', 'pp-comments');
+    var cTitle = el('h3', 'pp-comments-title');
+    cTitle.appendChild(doc.createTextNode('댓글 '));
+    cTitle.appendChild(el('span', 'pp-count', String(comments.length)));
+    cWrap.appendChild(cTitle);
+
+    if (!comments.length) {
+      cWrap.appendChild(el('p', 'pp-empty', '아직 댓글이 없습니다.'));
+    } else {
+      var ul = el('ul', 'pp-comment-list');
+      comments.forEach(function (c) {
+        c = (c && typeof c === 'object') ? c : {};
+        var li = el('li', 'pp-comment' + (c.replyTo ? ' is-reply' : ''));
+        var cHead = el('div', 'pp-comment-head');
+        if (c.author) cHead.appendChild(el('strong', 'pp-c-author', String(c.author)));
+        var cd = commentDateText(c);
+        if (cd) {
+          var cTime = el('time', 'pp-c-date', cd);
+          if (c.date) cTime.setAttribute('datetime', String(c.date));
+          cHead.appendChild(cTime);
+        }
+        if (cHead.childNodes.length) li.appendChild(cHead);
+        if (c.replyTo) li.appendChild(el('span', 'pp-reply-to', '↳ ' + String(c.replyTo) + '님께 답글'));
+        var ct = (c.text === undefined || c.text === null) ? '' : String(c.text);
+        if (ct !== '') li.appendChild(el('p', 'pp-c-text', ct));
+        ul.appendChild(li);
+      });
+      cWrap.appendChild(ul);
+    }
+    container.appendChild(cWrap);
+
+    var href = safeHttpUrl(bandUrl || post.bandUrl);
+    if (href) {
+      var foot = el('div', 'pp-foot');
+      var link = el('a', 'pp-source');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.appendChild(doc.createTextNode('밴드에서 보기 '));
+      var arrow = el('span', 'pp-source-arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.appendChild(arrow);
+      foot.appendChild(link);
+      container.appendChild(foot);
+    }
+    container.hidden = false;
+  }
+
+  function renderPostPanel(container, item) {
+    if (!container) return;
+    var post = postForItem(item);
+    if (!post) {
+      clearChildren(container);
+      container.hidden = true;
+      return;
+    }
+    var bandUrl = (item && (item.bandUrl || item.bandPostUrl)) || '';
+    buildPostPanel(container, post, bandUrl);
+  }
 
   function openLightbox(index) {
     if (!state.gallery.length || !lbEls.root) return;
@@ -745,6 +870,7 @@
     lbEls.caption.hidden = !item.caption;
     lbEls.counter.textContent = (index + 1) + ' / ' + n;
     applySourceLink(lbEls.source, item.bandUrl);
+    renderPostPanel(lbEls.postPanel, item);
     lbEls.img.alt = photoAlt(item);
     lbEls.stage.classList.add('is-loading');
     lbEls.img.style.opacity = '0';
@@ -1090,6 +1216,7 @@
       capEl.hidden = !video.caption;
     }
     applySourceLink($('#vmSource'), video.bandPostUrl);
+    renderPostPanel($('#vmPostPanel'), video);
     player.innerHTML = '';
     var node = buildVideoElement(video);
     if (node) player.appendChild(node);
@@ -1110,6 +1237,8 @@
     var modal = $('#videoModal');
     var player = $('#vmPlayer');
     if (player) player.innerHTML = ''; /* 재생 중지 */
+    var vmPanel = $('#vmPostPanel');
+    if (vmPanel) { clearChildren(vmPanel); vmPanel.hidden = true; }
     if (modal) modal.hidden = true;
     doc.body.classList.remove('no-scroll');
     duckMusic(false);
